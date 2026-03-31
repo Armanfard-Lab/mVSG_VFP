@@ -1,0 +1,66 @@
+# Model and training configuration for mVSG-VFP
+
+# Data settings
+data:
+  window_size: 300          # L: sliding window size (5 minutes at 1s sampling)
+  stride: 30                # m: stride length for sliding window
+  num_sensors: 13           # K: number of sensors
+  normalize: true           # MinMax normalization
+
+# Graph construction
+graph:
+  method: "mutual_information"  # Method for building adjacency matrix
+  mi_threshold: 0.1             # T: connectivity threshold for MI
+  num_bins: 20                  # Number of bins for MI estimation
+
+# Feature extractor (TCN-based)
+feature_extractor:
+  type: "tcn"
+  num_channels: [32, 32, 32, 32]  # TCN channel sizes per level
+  kernel_size: 3
+  dropout: 0.2
+  output_dim: 64            # Feature dimension per sensor
+
+# Graph Autoencoder
+graph_autoencoder:
+  encoder_hidden_dims: [48, 32]  # Hidden dimensions for GAT encoder layers
+  latent_dim: 6                  # h: bottleneck size
+  decoder_hidden_dims: [32, 48]  # Hidden dimensions for GAT decoder layers
+  num_heads: 4                   # Number of attention heads in GAT
+  gat_dropout: 0.2               # Dropout in GAT layers
+
+# Projection head (for contrastive learning)
+projection_head:
+  hidden_dim: 128
+  output_dim: 64
+
+# Loss
+loss:
+  lambda_weight: 0.8        # λ: weight for reconstruction vs contrastive loss
+  temperature: 0.07          # τ: temperature for contrastive loss
+  zeta: 0.25                 # ζ: fraction of batch for generative masking
+
+# Training
+training:
+  epochs: 200
+  batch_size: 256
+  learning_rate: 0.01
+  weight_decay: 1.0e-5
+  lr_scheduler:
+    type: "step"
+    step_size: 50
+    gamma: 0.5
+  seed: 42
+
+# Evaluation
+evaluation:
+  anomaly_threshold: "auto"  # "auto" uses best threshold on validation set
+  block_level: true          # Aggregate scores to block level
+
+# Device
+device: "auto"  # "auto", "cuda", or "cpu"
+
+# Logging
+logging:
+  log_interval: 10           # Log every N epochs
+  checkpoint_dir: "checkpoints"

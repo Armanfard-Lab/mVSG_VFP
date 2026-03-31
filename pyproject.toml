@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mvsgvfp"
+version = "1.0.0"
+description = "mVSG-VFP: Multivariate Time-Series Anomaly Detection with Temporal Self-Supervision and Graphs for Vehicle Failure Prediction"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.8"
+authors = [
+    {name = "Hadi Hojjati"},
+    {name = "Mohammadreza Sadeghi"},
+    {name = "Narges Armanfard"},
+]
+keywords = [
+    "anomaly-detection",
+    "time-series",
+    "graph-neural-networks",
+    "self-supervised-learning",
+    "vehicle-failure-prediction",
+    "predictive-maintenance",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "torch>=1.12.0",
+    "torch-geometric>=2.3.0",
+    "numpy>=1.21.0",
+    "pandas>=1.3.0",
+    "scikit-learn>=1.0.0",
+    "scipy>=1.7.0",
+    "PyYAML>=6.0",
+    "tqdm>=4.62.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "black", "flake8"]
+
+[project.urls]
+Homepage = "https://github.com/HadiHojworking/mVSGVFP"
+
+[tool.setuptools.packages.find]
+include = ["mvsgvfp*"]
